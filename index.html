@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CD Restaurant — Authentic Kandyan Cuisine</title>
+  <meta name="description" content="CD Restaurant — a premium dining experience rooted in the royal Kandyan culinary tradition of Sri Lanka."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    /* ═══════════════════════════════════════════
+       KANDYAN DESIGN TOKENS
+    ═══════════════════════════════════════════ */
+    :root {
+      --crimson:      #7B1C1C;
+      --crimson-dark: #4A0E0E;
+      --crimson-deep: #2D0808;
+      --gold:         #C8960C;
+      --gold-light:   #E8B830;
+      --gold-pale:    #F5D97A;
+      --gold-muted:   rgba(200,150,12,0.18);
+      --ivory:        #F5EDD8;
+      --ivory-dim:    #C9BAA0;
+      --ivory-dark:   #8C7A62;
+      --bg-dark:      #1A0808;
+      --bg-mid:       #220E0E;
+      --bg-card:      #2A1010;
+      --border-gold:  rgba(200,150,12,0.30);
+      --border-dim:   rgba(245,237,216,0.08);
+      --font-royal:   'Cinzel', serif;
+      --font-body:    'Lato', sans-serif;
+      --font-display: 'Playfair Display', serif;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body {
+      background: var(--bg-dark);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-weight:300;
+      line-height:1.7;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    img { display:block; width:100%; height:100%; object-fit:cover; }
+    a { color:inherit; text-decoration:none; }
+    ::-webkit-scrollbar { width:4px; }
+    ::-webkit-scrollbar-track { background:var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background:var(--gold); }
+
+    /* ═══════════════════════════════════════════
+       KANDYAN PATTERN BACKGROUNDS
+    ═══════════════════════════════════════════ */
+    .kandyan-bg {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse at 25% 25%, rgba(123,28,28,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 75% 75%, rgba(200,150,12,0.12) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='rgba(200,150,12,0.07)' stroke-width='0.7'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cline x1='10' y1='40' x2='70' y2='40'/%3E%3Cline x1='40' y1='10' x2='40' y2='70'/%3E%3Cline x1='18.8' y1='18.8' x2='61.2' y2='61.2'/%3E%3Cline x1='61.2' y1='18.8' x2='18.8' y2='61.2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .pattern-overlay {
+      position:absolute; inset:0; pointer-events:none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='rgba(200,150,12,0.05)'%3E%3Cpolygon points='30,2 37,22 58,22 42,35 48,56 30,43 12,56 18,35 2,22 23,22'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:60px 60px;
+    }
+
+    /* ═══════════════════════════════════════════
+       KANDYAN BORDER ORNAMENT
+    ═══════════════════════════════════════════ */
+    .kandyan-border {
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      position:relative;
+    }
+    .kandyan-border::before,
+    .kandyan-border::after {
+      content:'❖';
+      position:absolute;
+      top:50%; transform:translateY(-50%);
+      color:var(--gold);
+      font-size:1.2rem;
+      background:var(--bg-dark);
+      padding:0 8px;
+    }
+    .kandyan-border::before { left:20px; }
+    .kandyan-border::after  { right:20px; }
+
+    .ornament { color:var(--gold); font-size:1.4rem; line-height:1; }
+    .ornament-row { display:flex; align-items:center; gap:12px; }
+    .ornament-line { flex:1; height:1px; background:linear-gradient(to right, transparent, var(--gold), transparent); }
+
+    .gold-label {
+      display:inline-block;
+      font-family:var(--font-royal);
+      font-size:0.62rem;
+      font-weight:600;
+      letter-spacing:0.32em;
+      text-transform:uppercase;
+      color:var(--gold);
+    }
+    .section-title {
+      font-family:var(--font-royal);
+      font-size:clamp(1.7rem,3.5vw,2.8rem);
+      font-weight:700;
+      color:var(--ivory);
+      line-height:1.15;
+      margin:16px 0 8px;
+    }
+    .section-sub {
+      font-size:0.9rem;
+      color:var(--ivory-dim);
+      max-width:520px;
+      line-height:1.85;
+    }
+
+    /* ═══════════════════════════════════════════
+       REVEAL ANIMATIONS
+    ═══════════════════════════════════════════ */
+    .reveal {
+      opacity:0;
+      transform:translateY(36px);
+      transition:opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.d1{transition-delay:0.1s}
+    .reveal.d2{transition-delay:0.22s}
+    .reveal.d3{transition-delay:0.34s}
+    .reveal.d4{transition-delay:0.46s}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* ═══════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════ */
+    #navbar {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      height:80px;
+      display:flex; align-items:center;
+      padding:0 48px;
+      transition:background 0.5s ease, box-shadow 0.5s ease;
+    }
+    #navbar.scrolled {
+      background:rgba(26,8,8,0.97);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      box-shadow:0 1px 0 var(--border-gold);
+    }
+    .nav-inner {
+      width:100%; display:flex; align-items:center; justify-content:space-between; gap:32px;
+    }
+
+    /* INDUSTRIAL LOGO */
+    .nav-logo {
+      display:flex; align-items:center; gap:14px; flex-shrink:0;
+    }
+    .logo-icon {
+      width:52px; height:52px; flex-shrink:0;
+    }
+    .logo-text-wrap { display:flex; flex-direction:column; line-height:1; }
+    .logo-name {
+      font-family:var(--font-royal);
+      font-size:1.35rem;
+      font-weight:700;
+      letter-spacing:0.12em;
+      color:var(--ivory);
+    }
+    .logo-sub {
+      font-family:var(--font-body);
+      font-size:0.58rem;
+      font-weight:700;
+      letter-spacing:0.35em;
+      text-transform:uppercase;
+      color:var(--gold);
+      margin-top:3px;
+    }
+
+    .nav-links { display:flex; align-items:center; gap:32px; list-style:none; }
+    .nav-links a {
+      font-size:0.68rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+      color:rgba(245,237,216,0.72);
+      transition:color 0.25s;
+      position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; left:0; bottom:-4px; width:0; height:1px;
+      background:var(--gold); transition:width 0.3s;
+    }
+    .nav-links a:hover{ color:var(--ivory); }
+    .nav-links a:hover::after{ width:100%; }
+
+    .nav-cta {
+      padding:11px 26px;
+      border:1px solid var(--gold);
+      font-family:var(--font-royal);
+      font-size:0.62rem;
+      font-weight:600;
+      letter-spacing:0.2em;
+      text-transform:uppercase;
+      color:var(--gold);
+      background:transparent;
+      cursor:pointer;
+      transition:background 0.3s, color 0.3s;
+      flex-shrink:0;
+    }
+    .nav-cta:hover { background:var(--gold); color:var(--bg-dark); }
+
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { display:block; width:26px; height:1px; background:var(--ivory); }
+    .mobile-nav {
+      display:none; position:fixed; inset:0;
+      background:rgba(20,4,4,0.99); z-index:999;
+      flex-direction:column; align-items:center; justify-content:center; gap:28px;
+    }
+    .mobile-nav.open { display:flex; }
+    .mobile-nav a {
+      font-family:var(--font-royal); font-size:1.6rem; color:var(--ivory);
+      transition:color 0.25s;
+    }
+    .mobile-nav a:hover { color:var(--gold); }
+    .mobile-nav-close {
+      position:absolute; top:28px; right:40px;
+      font-size:2rem; color:var(--ivory-dim); cursor:pointer; background:none; border:none;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    #hero {
+      position:relative; height:100vh; min-height:700px;
+      display:flex; align-items:center; overflow:hidden;
+    }
+    .hero-bg { position:absolute; inset:0; z-index:0; }
+    .hero-bg::before {
+      content:''; position:absolute; inset:0; z-index:1;
+      background:
+        linear-gradient(to bottom, rgba(26,8,8,0.55) 0%, rgba(26,8,8,0.75) 60%, rgba(26,8,8,1) 100%),
+        linear-gradient(135deg, rgba(123,28,28,0.5) 0%, transparent 50%);
+    }
+    /* Kandyan pattern overlay on hero */
+    .hero-bg::after {
+      content:''; position:absolute; inset:0; z-index:2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cg fill='none' stroke='rgba(200,150,12,0.08)' stroke-width='0.8'%3E%3Cpath d='M50 5 L95 50 L50 95 L5 50 Z'/%3E%3Cpath d='M50 20 L80 50 L50 80 L20 50 Z'/%3E%3Ccircle cx='50' cy='50' r='15'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:100px 100px;
+    }
+    .hero-bg img { filter:brightness(0.38); object-position:center; }
+    .hero-content {
+      position:relative; z-index:3;
+      padding-top:80px;
+    }
+
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:14px;
+      padding:8px 20px;
+      border:1px solid var(--border-gold);
+      background:rgba(200,150,12,0.08);
+      margin-bottom:32px;
+      opacity:0;
+      animation:fadeUp 1s 0.3s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-badge-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); }
+
+    .hero-headline {
+      font-family:var(--font-royal);
+      font-size:clamp(2.4rem,6vw,5.2rem);
+      font-weight:700;
+      line-height:1.08;
+      letter-spacing:0.04em;
+      color:var(--ivory);
+      max-width:680px;
+      opacity:0;
+      animation:fadeUp 1s 0.55s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-headline .gold-word { color:var(--gold-pale); font-style:italic; font-family:var(--font-display); font-weight:400; }
+
+    .hero-divider {
+      display:flex; align-items:center; gap:12px; margin:28px 0;
+      opacity:0; animation:fadeUp 1s 0.75s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-divider-line { width:50px; height:1px; background:var(--gold); }
+
+    .hero-sub {
+      font-size:0.95rem; color:rgba(245,237,216,0.6); max-width:440px; line-height:1.85;
+      opacity:0; animation:fadeUp 1s 0.85s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-actions {
+      display:flex; align-items:center; gap:24px; margin-top:44px;
+      opacity:0; animation:fadeUp 1s 1.05s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .btn-royal {
+      display:inline-block; padding:15px 38px;
+      background:var(--gold); color:var(--bg-dark);
+      font-family:var(--font-royal); font-size:0.68rem; font-weight:700; letter-spacing:0.22em;
+      text-transform:uppercase; cursor:pointer; border:1px solid var(--gold);
+      transition:background 0.3s, color 0.3s;
+    }
+    .btn-royal:hover { background:transparent; color:var(--gold); }
+    .btn-outline-royal {
+      display:inline-block; padding:15px 38px;
+      background:transparent; color:var(--ivory-dim);
+      font-family:var(--font-royal); font-size:0.68rem; font-weight:600; letter-spacing:0.18em;
+      text-transform:uppercase; cursor:pointer; border:1px solid rgba(245,237,216,0.22);
+      transition:border-color 0.3s, color 0.3s;
+    }
+    .btn-outline-royal:hover { border-color:var(--ivory-dim); color:var(--ivory); }
+
+    .hero-scroll {
+      position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+      z-index:3; display:flex; flex-direction:column; align-items:center; gap:8px;
+      opacity:0; animation:fadeIn 1.2s 1.6s ease forwards;
+    }
+    .hero-scroll span { font-size:0.58rem; letter-spacing:0.28em; text-transform:uppercase; color:rgba(245,237,216,0.4); }
+    .scroll-dot {
+      width:8px; height:24px; border:1px solid var(--gold); border-radius:4px; position:relative; overflow:hidden;
+    }
+    .scroll-dot::after {
+      content:''; position:absolute; top:3px; left:50%; transform:translateX(-50%);
+      width:2px; height:6px; background:var(--gold); border-radius:2px;
+      animation:scrollDot 2s ease infinite;
+    }
+    @keyframes scrollDot { 0%{top:3px;opacity:1} 100%{top:14px;opacity:0} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    /* ═══════════════════════════════════════════
+       MARQUEE
+    ═══════════════════════════════════════════ */
+    .marquee-strip {
+      background:var(--crimson-dark);
+      border-top:1px solid var(--border-gold);
+      border-bottom:1px solid var(--border-gold);
+      padding:14px 0; overflow:hidden;
+    }
+    .marquee-track {
+      display:flex; animation:marquee 30s linear infinite; white-space:nowrap;
+    }
+    .marquee-item {
+      display:inline-flex; align-items:center; gap:24px; padding-right:56px;
+      font-family:var(--font-royal); font-size:0.62rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold);
+    }
+    .marquee-item::after { content:'✦'; font-size:0.45rem; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ═══════════════════════════════════════════
+       CONTAINERS
+    ═══════════════════════════════════════════ */
+    .container { max-width:1260px; margin:0 auto; padding:0 48px; }
+    .section-pad { padding:120px 0; }
+    .section-header { text-align:center; margin-bottom:72px; }
+
+    /* ═══════════════════════════════════════════
+       DAILY OFFERS SECTION
+    ═══════════════════════════════════════════ */
+    #offers {
+      padding:100px 0;
+      background:var(--bg-mid);
+      position:relative; overflow:hidden;
+    }
+    #offers .pattern-overlay { opacity:0.6; }
+
+    .offers-grid {
+      display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr));
+      gap:24px; margin-top:0;
+    }
+
+    .offer-card {
+      background:var(--bg-card);
+      border:1px solid var(--border-gold);
+      padding:32px 28px;
+      position:relative;
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .offer-card::before {
+      content:''; position:absolute; top:0; left:0; width:4px; height:100%;
+      background:linear-gradient(to bottom, var(--gold), var(--crimson));
+    }
+    .offer-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(200,150,12,0.12); }
+    .offer-badge {
+      display:inline-flex; align-items:center; gap:6px;
+      background:var(--gold); color:var(--bg-dark);
+      font-family:var(--font-royal); font-size:0.58rem; font-weight:700; letter-spacing:0.2em;
+      padding:4px 12px; margin-bottom:16px;
+      text-transform:uppercase;
+    }
+    .offer-name {
+      font-family:var(--font-display); font-size:1.25rem; font-weight:600;
+      color:var(--ivory); margin-bottom:8px;
+    }
+    .offer-desc {
+      font-size:0.82rem; color:var(--ivory-dim); line-height:1.75; margin-bottom:16px;
+    }
+    .offer-pricing { display:flex; align-items:baseline; gap:12px; }
+    .offer-price-new {
+      font-family:var(--font-royal); font-size:1.5rem; color:var(--gold);
+    }
+    .offer-price-old {
+      font-size:0.9rem; color:var(--ivory-dark); text-decoration:line-through;
+    }
+    .offer-valid {
+      font-size:0.68rem; color:var(--ivory-dark); margin-top:10px; letter-spacing:0.08em;
+    }
+
+    .no-data {
+      grid-column:1/-1; text-align:center; padding:48px;
+      color:var(--ivory-dark); font-size:0.9rem; border:1px dashed var(--border-gold);
+    }
+    .no-data .no-data-icon { font-size:2.5rem; margin-bottom:12px; }
+
+    /* ═══════════════════════════════════════════
+       MENU SECTION
+    ═══════════════════════════════════════════ */
+    #menu {
+      padding:120px 0;
+      background:var(--bg-dark);
+      position:relative; overflow:hidden;
+    }
+
+    /* Category Filter */
+    .cat-filter {
+      display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:56px;
+    }
+    .cat-btn {
+      padding:9px 24px;
+      border:1px solid var(--border-gold);
+      background:transparent;
+      font-family:var(--font-royal); font-size:0.62rem; font-weight:600;
+      letter-spacing:0.2em; text-transform:uppercase; color:var(--ivory-dim);
+      cursor:pointer; transition:all 0.3s;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      background:var(--gold); border-color:var(--gold); color:var(--bg-dark);
+    }
+
+    .menu-grid {
+      display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
+      gap:2px;
+    }
+    .menu-item {
+      background:var(--bg-card);
+      border:1px solid var(--border-dim);
+      overflow:hidden;
+      transition:transform 0.3s, box-shadow 0.3s;
+      position:relative;
+    }
+    .menu-item:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(0,0,0,0.4); z-index:1; }
+
+    .menu-item-img {
+      height:200px; overflow:hidden; position:relative;
+      background:var(--crimson-dark);
+    }
+    .menu-item-img img { transition:transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .menu-item:hover .menu-item-img img { transform:scale(1.08); }
+    .menu-item-img-placeholder {
+      width:100%; height:100%;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+      font-size:3rem; color:var(--gold); opacity:0.4;
+      background:linear-gradient(135deg, var(--crimson-dark), var(--bg-card));
+    }
+
+    .menu-item-cat {
+      position:absolute; top:12px; left:12px;
+      background:var(--crimson); color:var(--ivory);
+      font-family:var(--font-royal); font-size:0.55rem; font-weight:700;
+      letter-spacing:0.22em; text-transform:uppercase;
+      padding:4px 10px;
+    }
+    .menu-item-body { padding:22px 22px 24px; }
+    .menu-item-name {
+      font-family:var(--font-display); font-size:1.1rem; font-weight:600;
+      color:var(--ivory); margin-bottom:6px;
+    }
+    .menu-item-desc {
+      font-size:0.8rem; color:var(--ivory-dark); line-height:1.7; margin-bottom:14px;
+    }
+    .menu-item-footer { display:flex; align-items:center; justify-content:space-between; }
+    .menu-item-price {
+      font-family:var(--font-royal); font-size:1.1rem; color:var(--gold);
+    }
+    .menu-item-order {
+      font-size:0.6rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
+      color:var(--ivory-dark); cursor:pointer;
+      border-bottom:1px solid var(--border-gold);
+      transition:color 0.25s, border-color 0.25s;
+      background:none; border-left:none; border-right:none; border-top:none; font-family:var(--font-body);
+    }
+    .menu-item-order:hover { color:var(--gold); border-color:var(--gold); }
+
+    /* ═══════════════════════════════════════════
+       ABOUT / HERITAGE
+    ═══════════════════════════════════════════ */
+    #about {
+      padding:120px 0;
+      background:var(--bg-mid);
+      position:relative; overflow:hidden;
+    }
+    .about-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center;
+    }
+    .about-img {
+      position:relative;
+    }
+    .about-img-main {
+      height:560px; overflow:hidden; position:relative;
+    }
+    .about-img-main img { object-position:center; }
+    .about-img-frame {
+      position:absolute; top:20px; left:20px; right:-20px; bottom:-20px;
+      border:1px solid var(--border-gold); z-index:-1;
+    }
+    .about-img-badge {
+      position:absolute; bottom:-28px; right:-28px;
+      width:140px; height:140px;
+      background:var(--crimson-dark); border:1px solid var(--border-gold);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+      padding:16px; z-index:2;
+    }
+    .about-img-badge .badge-num { font-family:var(--font-royal); font-size:2rem; color:var(--gold); }
+    .about-img-badge .badge-txt { font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--ivory-dim); margin-top:4px; }
+
+    .about-text {}
+    .about-text p { font-size:0.93rem; color:var(--ivory-dim); line-height:1.9; margin-bottom:18px; }
+    .about-features { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:36px; }
+    .about-feat {
+      padding:20px 0;
+      border-top:1px solid var(--border-dim);
+    }
+    .about-feat:nth-child(odd) { padding-right:24px; border-right:1px solid var(--border-dim); }
+    .about-feat:nth-child(even) { padding-left:24px; }
+    .feat-icon { font-size:1.4rem; margin-bottom:8px; }
+    .feat-title { font-family:var(--font-royal); font-size:0.78rem; color:var(--gold); letter-spacing:0.1em; margin-bottom:4px; }
+    .feat-text { font-size:0.78rem; color:var(--ivory-dark); line-height:1.65; }
+
+    /* ═══════════════════════════════════════════
+       RESERVATION SECTION
+    ═══════════════════════════════════════════ */
+    #reservation {
+      padding:140px 0; text-align:center; position:relative; overflow:hidden;
+    }
+    #reservation .reservation-bg {
+      position:absolute; inset:0; z-index:0;
+    }
+    #reservation .reservation-bg img { filter:brightness(0.1); object-position:center 40%; }
+    #reservation .reservation-bg::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to bottom, rgba(26,8,8,0.6) 0%, rgba(26,8,8,0.8) 100%);
+    }
+    .reservation-content { position:relative; z-index:1; }
+    .reservation-content h2 {
+      font-family:var(--font-royal); font-size:clamp(1.8rem,4vw,3.5rem);
+      font-weight:700; color:var(--ivory); line-height:1.15; margin:16px 0 18px;
+    }
+    .reservation-content p { font-size:0.93rem; color:var(--ivory-dim); max-width:420px; margin:0 auto 40px; line-height:1.85; }
+    .res-actions { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    footer {
+      background:#0D0404;
+      padding:72px 0 36px;
+      border-top:1px solid var(--border-gold);
+    }
+    .footer-grid {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1.5fr; gap:52px;
+      padding-bottom:52px; border-bottom:1px solid var(--border-dim);
+    }
+    .footer-logo-name {
+      font-family:var(--font-royal); font-size:1.45rem; color:var(--ivory); letter-spacing:0.12em; margin-bottom:12px;
+    }
+    .footer-logo-name span { color:var(--gold); }
+    .footer-tagline { font-size:0.82rem; color:var(--ivory-dark); line-height:1.8; max-width:260px; }
+    .footer-social { display:flex; gap:10px; margin-top:24px; }
+    .soc-btn {
+      width:36px; height:36px; border:1px solid var(--border-dim);
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.85rem; color:var(--ivory-dark);
+      transition:border-color 0.25s, color 0.25s; cursor:pointer;
+    }
+    .soc-btn:hover { border-color:var(--gold); color:var(--gold); }
+    .footer-col-title { font-family:var(--font-royal); font-size:0.6rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+    .footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .footer-links a { font-size:0.83rem; color:var(--ivory-dark); transition:color 0.25s; }
+    .footer-links a:hover { color:var(--ivory); }
+    .newsletter-input {
+      width:100%; background:rgba(255,255,255,0.04);
+      border:1px solid var(--border-dim); padding:13px 16px;
+      font-family:var(--font-body); font-size:0.82rem; color:var(--ivory);
+      outline:none; margin-bottom:10px; transition:border-color 0.25s;
+    }
+    .newsletter-input::placeholder { color:var(--ivory-dark); }
+    .newsletter-input:focus { border-color:var(--gold); }
+    .newsletter-btn {
+      width:100%; background:var(--gold); border:none; padding:13px;
+      font-family:var(--font-royal); font-size:0.62rem; font-weight:700; letter-spacing:0.22em;
+      text-transform:uppercase; color:var(--bg-dark); cursor:pointer; transition:background 0.3s;
+    }
+    .newsletter-btn:hover { background:var(--gold-light); }
+    .footer-bottom {
+      padding-top:28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+    }
+    .footer-copy { font-size:0.72rem; color:var(--ivory-dark); letter-spacing:0.06em; }
+    .footer-legal { display:flex; gap:24px; }
+    .footer-legal a { font-size:0.7rem; color:var(--ivory-dark); transition:color 0.25s; }
+    .footer-legal a:hover { color:var(--ivory); }
+
+    /* ═══════════════════════════════════════════
+       TOAST
+    ═══════════════════════════════════════════ */
+    #toast {
+      position:fixed; bottom:32px; right:32px; z-index:9999;
+      background:var(--bg-card); border:1px solid var(--border-gold);
+      padding:16px 24px; font-size:0.82rem; color:var(--ivory);
+      transform:translateY(120px); opacity:0;
+      transition:transform 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.4s;
+      pointer-events:none;
+      max-width:320px;
+    }
+    #toast.show { transform:translateY(0); opacity:1; }
+    #toast.toast-gold { border-color:var(--gold); }
+
+    /* ═══════════════════════════════════════════
+       WHATSAPP FLOATING BUTTON
+    ═══════════════════════════════════════════ */
+    .wa-float {
+      position:fixed; bottom:100px; right:28px; z-index:990;
+      width:56px; height:56px; border-radius:50%;
+      background:#25D366; border:none;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 20px rgba(37,211,102,0.4);
+      cursor:pointer; transition:transform 0.3s, box-shadow 0.3s;
+      text-decoration:none;
+    }
+    .wa-float:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.55); }
+    .wa-float svg { width:30px; height:30px; fill:#fff; }
+    .wa-pulse {
+      position:absolute; top:-4px; right:-4px;
+      width:18px; height:18px; background:#ff4757; border-radius:50%;
+      border:2px solid var(--bg-dark);
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.55rem; font-weight:700; color:#fff; line-height:1;
+    }
+
+    /* ═══════════════════════════════════════════
+       CHATBOT WIDGET
+    ═══════════════════════════════════════════ */
+    .chat-fab {
+      position:fixed; bottom:28px; right:28px; z-index:991;
+      width:56px; height:56px; border-radius:50%;
+      background:linear-gradient(135deg, var(--crimson), var(--gold));
+      border:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 20px rgba(200,150,12,0.35);
+      transition:transform 0.3s, box-shadow 0.3s;
+      font-size:1.5rem; color:#fff;
+    }
+    .chat-fab:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(200,150,12,0.5); }
+    .chat-fab .fab-badge {
+      position:absolute; top:-4px; right:-4px;
+      width:18px; height:18px; background:#ff4757; border-radius:50%;
+      border:2px solid var(--bg-dark);
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.55rem; font-weight:700; color:#fff;
+      animation:badgePulse 2s ease infinite;
+    }
+    @keyframes badgePulse {
+      0%,100%{ transform:scale(1); }
+      50%{ transform:scale(1.25); }
+    }
+    .chat-window {
+      position:fixed; bottom:96px; right:28px; z-index:991;
+      width:360px; max-height:560px;
+      background:var(--bg-card);
+      border:1px solid var(--border-gold);
+      border-radius:0;
+      display:flex; flex-direction:column;
+      box-shadow:0 16px 60px rgba(0,0,0,0.6);
+      transform:translateY(20px) scale(0.95);
+      opacity:0; pointer-events:none;
+      transition:transform 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.35s;
+      overflow:hidden;
+    }
+    .chat-window.open {
+      transform:translateY(0) scale(1);
+      opacity:1; pointer-events:all;
+    }
+    .chat-header {
+      background:linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+      padding:16px 18px;
+      display:flex; align-items:center; gap:12px;
+      border-bottom:1px solid var(--border-gold);
+      flex-shrink:0;
+    }
+    .chat-header-avatar {
+      width:40px; height:40px; border-radius:50%;
+      background:var(--gold); border:2px solid rgba(200,150,12,0.4);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.2rem; flex-shrink:0;
+    }
+    .chat-header-info {}
+    .chat-header-name {
+      font-family:var(--font-royal); font-size:0.85rem; font-weight:700;
+      letter-spacing:0.08em; color:var(--ivory);
+    }
+    .chat-header-status {
+      font-size:0.65rem; color:rgba(245,237,216,0.6); margin-top:2px;
+      display:flex; align-items:center; gap:5px;
+    }
+    .chat-header-status::before {
+      content:''; width:6px; height:6px; border-radius:50%;
+      background:#25D366; display:inline-block;
+    }
+    .chat-close {
+      margin-left:auto; background:none; border:none;
+      color:rgba(245,237,216,0.6); font-size:1.2rem; cursor:pointer;
+      transition:color 0.25s; padding:4px;
+    }
+    .chat-close:hover { color:var(--ivory); }
+    .chat-messages {
+      flex:1; overflow-y:auto; padding:16px;
+      display:flex; flex-direction:column; gap:12px;
+      scroll-behavior:smooth;
+    }
+    .chat-messages::-webkit-scrollbar { width:3px; }
+    .chat-messages::-webkit-scrollbar-track { background:transparent; }
+    .chat-messages::-webkit-scrollbar-thumb { background:var(--border-gold); }
+    .msg {
+      display:flex; gap:8px; align-items:flex-end;
+      animation:msgIn 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    @keyframes msgIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    .msg-bot { flex-direction:row; }
+    .msg-user { flex-direction:row-reverse; }
+    .msg-avatar {
+      width:28px; height:28px; border-radius:50%;
+      background:var(--crimson); flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.9rem;
+    }
+    .msg-bubble {
+      max-width:80%; padding:10px 14px;
+      font-size:0.82rem; line-height:1.55;
+    }
+    .msg-bot .msg-bubble {
+      background:var(--bg-dark); color:var(--ivory);
+      border:1px solid var(--border-dim);
+      border-bottom-left-radius:0;
+    }
+    .msg-user .msg-bubble {
+      background:var(--crimson-dark); color:var(--ivory);
+      border:1px solid var(--border-gold);
+      border-bottom-right-radius:0;
+    }
+    .msg-bubble strong { color:var(--gold); }
+    .chat-choices {
+      display:flex; flex-wrap:wrap; gap:8px;
+      padding:0 16px 12px;
+    }
+    .chat-choice {
+      padding:7px 16px;
+      background:transparent;
+      border:1px solid var(--border-gold);
+      font-family:var(--font-body); font-size:0.75rem;
+      color:var(--gold); cursor:pointer;
+      transition:background 0.25s, color 0.25s;
+    }
+    .chat-choice:hover { background:var(--gold); color:var(--bg-dark); }
+    .chat-input-area {
+      display:flex; gap:0;
+      border-top:1px solid var(--border-dim);
+      flex-shrink:0;
+    }
+    .chat-input {
+      flex:1; background:var(--bg-dark);
+      border:none; padding:13px 16px;
+      font-family:var(--font-body); font-size:0.85rem; color:var(--ivory);
+      outline:none;
+    }
+    .chat-input::placeholder { color:var(--ivory-dark); }
+    .chat-send {
+      background:var(--gold); border:none;
+      padding:13px 18px; cursor:pointer;
+      font-size:1rem; color:var(--bg-dark);
+      transition:background 0.25s;
+    }
+    .chat-send:hover { background:var(--gold-light); }
+    .chat-typing {
+      display:flex; align-items:center; gap:4px; padding:8px 12px;
+      background:var(--bg-dark); border:1px solid var(--border-dim);
+      width:fit-content; max-width:80%;
+    }
+    .chat-typing span {
+      width:6px; height:6px; border-radius:50%;
+      background:var(--ivory-dark);
+      animation:typingDot 1.2s ease infinite;
+    }
+    .chat-typing span:nth-child(2){ animation-delay:0.2s; }
+    .chat-typing span:nth-child(3){ animation-delay:0.4s; }
+    @keyframes typingDot {
+      0%,100%{ opacity:0.3; transform:translateY(0); }
+      50%{ opacity:1; transform:translateY(-4px); }
+    }
+    .chat-wa-btn {
+      display:inline-flex; align-items:center; gap:8px;
+      margin-top:8px; padding:9px 18px;
+      background:#25D366; color:#fff; border:none;
+      font-family:var(--font-body); font-size:0.75rem; font-weight:700;
+      letter-spacing:0.1em; cursor:pointer; text-decoration:none;
+      transition:background 0.25s;
+    }
+    .chat-wa-btn:hover { background:#1da851; }
+    .chat-restart-btn {
+      display:inline-flex; align-items:center; gap:6px;
+      margin-top:6px; padding:7px 14px;
+      background:transparent; color:var(--gold);
+      border:1px solid var(--border-gold);
+      font-family:var(--font-body); font-size:0.72rem; cursor:pointer;
+      transition:background 0.25s;
+    }
+    .chat-restart-btn:hover { background:var(--gold-muted); }
+    @media(max-width:420px){
+      .chat-window{ width:calc(100vw - 24px); right:12px; bottom:84px; }
+    }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media(max-width:1024px){
+      .container{padding:0 32px}
+      .about-grid{gap:56px}
+      .footer-grid{grid-template-columns:1fr 1fr; gap:36px}
+    }
+    @media(max-width:768px){
+      #navbar{padding:0 24px; height:68px}
+      .nav-links,.nav-cta{display:none}
+      .hamburger{display:flex}
+      .container{padding:0 24px}
+      .section-pad{padding:80px 0}
+      .hero-headline{font-size:2.4rem}
+      .about-grid{grid-template-columns:1fr}
+      .about-img-frame{display:none}
+      .about-img-badge{bottom:-20px; right:-12px; width:110px; height:110px}
+      .footer-grid{grid-template-columns:1fr; gap:32px}
+      .footer-bottom{flex-direction:column; align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="CD Restaurant">
+      <!-- Industrial SVG Logo -->
+      <svg class="logo-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="1" y="1" width="50" height="50" stroke="#C8960C" stroke-width="1.5"/>
+        <rect x="5" y="5" width="42" height="42" stroke="#C8960C" stroke-width="0.5" stroke-dasharray="3 3"/>
+        <!-- Gear teeth top -->
+        <rect x="22" y="1" width="4" height="5" fill="#C8960C"/>
+        <rect x="30" y="1" width="4" height="5" fill="#C8960C"/>
+        <!-- Gear teeth bottom -->
+        <rect x="22" y="46" width="4" height="5" fill="#C8960C"/>
+        <rect x="30" y="46" width="4" height="5" fill="#C8960C"/>
+        <!-- Gear teeth left -->
+        <rect x="1" y="22" width="5" height="4" fill="#C8960C"/>
+        <rect x="1" y="30" width="5" height="4" fill="#C8960C"/>
+        <!-- Gear teeth right -->
+        <rect x="46" y="22" width="5" height="4" fill="#C8960C"/>
+        <rect x="46" y="30" width="5" height="4" fill="#C8960C"/>
+        <!-- CD letters -->
+        <text x="8" y="34" font-family="'Cinzel', serif" font-size="20" font-weight="700" fill="#F5EDD8" letter-spacing="1">CD</text>
+        <!-- Horizontal rule below text -->
+        <line x1="8" y1="37" x2="44" y2="37" stroke="#C8960C" stroke-width="1"/>
+      </svg>
+      <div class="logo-text-wrap">
+        <span class="logo-name">CD Restaurant</span>
+        <span class="logo-sub">Kandyan Heritage</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#offers">Daily Offers</a></li>
+      <li><a href="#menu">Our Menu</a></li>
+      <li><a href="#about">Heritage</a></li>
+      <li><a href="#reservation">Reserve</a></li>
+    </ul>
+
+    <a href="#reservation" class="nav-cta" id="nav-reserve-btn">Reserve a Table</a>
+
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+  <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close">&#215;</button>
+  <a href="#offers" class="mobile-link">Daily Offers</a>
+  <a href="#menu" class="mobile-link">Our Menu</a>
+  <a href="#about" class="mobile-link">Heritage</a>
+  <a href="#reservation" class="mobile-link">Reserve</a>
+  <a href="#reservation" class="mobile-link" style="color:var(--gold)">Book a Table</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1920&q=85&auto=format" alt="Elegant Sri Lankan restaurant interior" loading="eager"/>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span class="gold-label">Est. 2010 · Kandy, Sri Lanka</span>
+      </div>
+      <h1 class="hero-headline">
+        A Royal Feast<br>of <span class="gold-word">Kandyan</span><br>Tradition
+      </h1>
+      <div class="hero-divider">
+        <div class="hero-divider-line"></div>
+        <span class="ornament">✦</span>
+        <div class="hero-divider-line"></div>
+      </div>
+      <p class="hero-sub">
+        Immerse yourself in the grandeur of Kandyan culinary heritage — authentic flavours, royal spices, and timeless recipes passed through generations.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-royal" id="hero-menu-btn">Explore Our Menu</a>
+        <a href="#reservation" class="btn-outline-royal" id="hero-reserve-btn">Reserve a Table</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-dot"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip kandyan-bg" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Authentic Kandyan Cuisine</span>
+    <span class="marquee-item">Royal Rice & Curry</span>
+    <span class="marquee-item">Kottu Roti</span>
+    <span class="marquee-item">Hoppers & String Hoppers</span>
+    <span class="marquee-item">Lamprais</span>
+    <span class="marquee-item">Pol Sambol</span>
+    <span class="marquee-item">Watalappam</span>
+    <span class="marquee-item">Authentic Kandyan Cuisine</span>
+    <span class="marquee-item">Royal Rice & Curry</span>
+    <span class="marquee-item">Kottu Roti</span>
+    <span class="marquee-item">Hoppers & String Hoppers</span>
+    <span class="marquee-item">Lamprais</span>
+    <span class="marquee-item">Pol Sambol</span>
+    <span class="marquee-item">Watalappam</span>
+  </div>
+</div>
+
+<!-- DAILY OFFERS -->
+<section id="offers" class="kandyan-bg" aria-labelledby="offers-heading">
+  <div class="pattern-overlay" aria-hidden="true"></div>
+  <div class="container section-pad" style="position:relative;z-index:1">
+    <div class="section-header">
+      <span class="gold-label reveal">Limited Time</span>
+      <div class="ornament-row reveal d1" style="margin:12px 0">
+        <div class="ornament-line"></div>
+        <span class="ornament">✦</span>
+        <div class="ornament-line"></div>
+      </div>
+      <h2 id="offers-heading" class="section-title reveal d2">Today's Royal Offers</h2>
+      <p class="section-sub reveal d3" style="margin:0 auto">Handpicked daily specials from our royal kitchen — available today only.</p>
+    </div>
+    <div class="offers-grid" id="offers-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" aria-labelledby="menu-heading">
+  <div class="pattern-overlay" aria-hidden="true" style="opacity:0.03"></div>
+  <div class="container section-pad" style="position:relative;z-index:1">
+    <div class="section-header">
+      <span class="gold-label reveal">Our Kitchen</span>
+      <div class="ornament-row reveal d1" style="margin:12px 0">
+        <div class="ornament-line"></div>
+        <span class="ornament">✦</span>
+        <div class="ornament-line"></div>
+      </div>
+      <h2 id="menu-heading" class="section-title reveal d2">The Royal Menu</h2>
+      <p class="section-sub reveal d3" style="margin:0 auto">Crafted with heirloom recipes, hand-ground spices, and the finest Sri Lankan ingredients.</p>
+    </div>
+    <!-- Category Filter -->
+    <div class="cat-filter reveal" id="cat-filter">
+      <button class="cat-btn active" data-cat="All">All Items</button>
+    </div>
+    <div class="menu-grid" id="menu-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="kandyan-bg" aria-labelledby="about-heading">
+  <div class="pattern-overlay" aria-hidden="true"></div>
+  <div class="container" style="position:relative;z-index:1;padding-top:120px;padding-bottom:120px">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format" alt="CD Restaurant heritage dining hall" loading="lazy"/>
+        </div>
+        <div class="about-img-frame" aria-hidden="true"></div>
+        <div class="about-img-badge">
+          <div class="badge-num">15+</div>
+          <div class="badge-txt">Years of Heritage</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="gold-label reveal">Our Story</span>
+        <div class="ornament-row reveal d1" style="margin:12px 0; max-width:220px">
+          <div class="ornament-line"></div>
+          <span class="ornament" style="font-size:1rem">✦</span>
+          <div class="ornament-line"></div>
+        </div>
+        <h2 id="about-heading" class="section-title reveal d1">The Kandyan<br>Culinary Legacy</h2>
+        <p class="reveal d2">CD Restaurant was founded with a singular purpose — to preserve and celebrate the rich, layered culinary traditions of the Kandyan Kingdom, the last great royal dynasty of Sri Lanka.</p>
+        <p class="reveal d2">Every dish on our menu is a reflection of royal banquet culture, prepared with hand-pounded spice blends, coconut-cream gravies, and age-old cooking methods passed down through generations of our founding family.</p>
+        <p class="reveal d3">We source our ingredients from local Kandyan farms, ensuring every plate carries the authentic aroma and depth of flavour that made the Kandyan kitchen legendary.</p>
+        <div class="about-features reveal d3">
+          <div class="about-feat">
+            <div class="feat-icon">🍛</div>
+            <div class="feat-title">Heirloom Recipes</div>
+            <div class="feat-text">Authentic royal-era recipes preserved for generations</div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">🌿</div>
+            <div class="feat-title">Farm-to-Table</div>
+            <div class="feat-text">Locally sourced spices and vegetables from Kandyan highlands</div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">🏆</div>
+            <div class="feat-title">Award-Winning</div>
+            <div class="feat-text">Recognised as best Kandyan cuisine in the Central Province</div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">🕯️</div>
+            <div class="feat-title">Royal Ambience</div>
+            <div class="feat-text">Designed to evoke the grandeur of the Kandyan court</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION CTA -->
+<section id="reservation" aria-labelledby="reservation-heading">
+  <div class="reservation-bg">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80&auto=format" alt="Romantic restaurant table setting" loading="lazy"/>
+  </div>
+  <div class="container">
+    <div class="reservation-content">
+      <span class="gold-label reveal">Book Now</span>
+      <div class="ornament-row reveal d1" style="margin:12px auto; max-width:200px">
+        <div class="ornament-line"></div>
+        <span class="ornament">✦</span>
+        <div class="ornament-line"></div>
+      </div>
+      <h2 id="reservation-heading" class="reveal d2">Reserve Your<br>Royal Table</h2>
+      <p class="reveal d3">Join us for an unforgettable journey through the flavours of ancient Kandy. Advance reservations recommended for weekends.</p>
+      <div class="res-actions reveal d4">
+        <a href="tel:+94757736848" class="btn-royal" id="call-reserve-btn">&#128222; Call: 075 773 6848</a>
+        <a href="https://wa.me/94757736848" target="_blank" class="btn-outline-royal" id="wa-reserve-btn" style="color:#25D366;border-color:#25D366">&#128172; WhatsApp Us</a>
+        <a href="mailto:cchinthana43@gmail.com" class="btn-outline-royal" id="email-btn">&#9993; Email Us</a>
+      </div>
+      <p class="reveal d4" style="margin-top:20px;font-size:0.78rem;color:rgba(245,237,216,0.45);letter-spacing:0.08em">
+        Or use our <strong style="color:var(--gold);cursor:pointer" onclick="openChatbot()">AI Reservation Chatbot &#8594;</strong> to book instantly!
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════════ WHATSAPP FLOAT BUTTON ════════════ -->
+<a href="https://wa.me/94757736848" target="_blank" rel="noopener" class="wa-float" id="wa-float-btn" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <div class="wa-pulse">1</div>
+</a>
+
+<!-- ════════════ CHATBOT FAB ════════════ -->
+<button class="chat-fab" id="chat-fab-btn" aria-label="Open reservation chatbot">
+  🍛
+  <div class="fab-badge">!</div>
+</button>
+
+<!-- ════════════ CHATBOT WINDOW ════════════ -->
+<div class="chat-window" id="chat-window" role="dialog" aria-label="CD Restaurant Reservation Chatbot" aria-modal="true">
+  <div class="chat-header">
+    <div class="chat-header-avatar">🍛</div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">CD Royal Assistant</div>
+      <div class="chat-header-status">Online · Ready to help</div>
+    </div>
+    <button class="chat-close" id="chat-close-btn" aria-label="Close chatbot">&#215;</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-choices" id="chat-choices"></div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chat-input" placeholder="Type your answer…" autocomplete="off"/>
+    <button class="chat-send" id="chat-send-btn" aria-label="Send">&#10148;</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-name">CD <span>Restaurant</span></div>
+        <p class="footer-tagline">A celebration of Kandyan royal culinary tradition — authentic, soulful, and timeless since 2010.</p>
+        <!-- Contact Info -->
+        <div style="margin-top:18px; display:flex; flex-direction:column; gap:8px;">
+          <a href="tel:+94757736848" style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--ivory-dim);transition:color 0.25s" onmouseover="this.style.color='var(--ivory)'" onmouseout="this.style.color='var(--ivory-dim)'">&#128222; 075 773 6848</a>
+          <a href="https://wa.me/94757736848" target="_blank" style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:#25D366">&#128172; WhatsApp</a>
+          <a href="mailto:cchinthana43@gmail.com" style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--ivory-dim);transition:color 0.25s" onmouseover="this.style.color='var(--ivory)'" onmouseout="this.style.color='var(--ivory-dim)'">&#9993; cchinthana43@gmail.com</a>
+        </div>
+        <div class="footer-social" style="margin-top:18px">
+          <a href="#" class="soc-btn" id="fb-link" aria-label="Facebook">f</a>
+          <a href="https://wa.me/94757736848" target="_blank" class="soc-btn" id="wa-link" aria-label="WhatsApp" style="color:#25D366;border-color:rgba(37,211,102,0.3)">&#128172;</a>
+          <a href="mailto:cchinthana43@gmail.com" class="soc-btn" id="mail-link" aria-label="Email">&#9993;</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#offers">Daily Offers</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#about">Our Heritage</a></li>
+          <li><a href="#reservation">Reservations</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Hours &amp; Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">Mon–Fri · 11am – 10pm</a></li>
+          <li><a href="#">Sat–Sun · 10am – 11pm</a></li>
+          <li><a href="#">Poya Days · 11am – 9pm</a></li>
+          <li><a href="tel:+94757736848" style="color:var(--gold);margin-top:8px">&#128222; 075 773 6848</a></li>
+          <li><a href="mailto:cchinthana43@gmail.com" style="color:var(--gold)">&#9993; cchinthana43@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Join Our Royal Circle</div>
+        <p class="footer-tagline" style="margin-bottom:16px">Get exclusive offers and seasonal menus delivered to your inbox.</p>
+        <form id="footer-newsletter" novalidate>
+          <input type="email" class="newsletter-input" id="footer-email" placeholder="Your email address" aria-label="Email"/>
+          <button type="submit" class="newsletter-btn" id="footer-newsletter-btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 CD Restaurant. All rights reserved. | Kandy, Sri Lanka</p>
+      <nav class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="admin.html" style="color:var(--gold)">Admin</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════
+   STORAGE KEYS & DEFAULT DATA
+═══════════════════════════════════ */
+const MENU_KEY   = 'cd_menu_items';
+const OFFERS_KEY = 'cd_daily_offers';
+
+const DEFAULT_MENU = [
+  { id:'m1', name:'Kandyan Rice & Curry', category:'Main Course', desc:'Traditional 12-curry rice platter with dhal, jackfruit, beetroot, and coconut sambol.', price:'Rs. 850', img:'https://images.unsplash.com/photo-1604152135912-04a022e23696?w=400&q=70&auto=format' },
+  { id:'m2', name:'Hoppers (Appa)', category:'Breakfast', desc:'Bowl-shaped crispy rice flour crepes served with onion sambol and lunu miris.', price:'Rs. 150', img:'https://images.unsplash.com/photo-1567337710282-00832b415979?w=400&q=70&auto=format' },
+  { id:'m3', name:'Kottu Roti', category:'Main Course', desc:'Chopped roti stir-fried with vegetables, egg, and spiced gravy — a Sri Lankan classic.', price:'Rs. 650', img:'https://images.unsplash.com/photo-1645177628172-a94c1f96debb?w=400&q=70&auto=format' },
+  { id:'m4', name:'String Hoppers', category:'Breakfast', desc:'Delicate rice noodle discs steamed to perfection, served with coconut milk and pol sambol.', price:'Rs. 250', img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=70&auto=format' },
+  { id:'m5', name:'Watalappam', category:'Dessert', desc:'Royal Malay-inspired coconut milk and jaggery pudding — a Kandyan court favourite.', price:'Rs. 350', img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=70&auto=format' },
+  { id:'m6', name:'Lamprais', category:'Main Course', desc:'Dutch-Burgher rice and curries wrapped in a banana leaf and baked — a rare heritage dish.', price:'Rs. 950', img:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=70&auto=format' },
+  { id:'m7', name:'Pol Sambol Bowl', category:'Sides', desc:'Freshly grated coconut with red chillies, lime, and onion — the soul of Sri Lankan food.', price:'Rs. 120', img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=70&auto=format' },
+  { id:'m8', name:'Ginger Beer', category:'Beverages', desc:'Locally brewed spiced ginger beer — cooling, refreshing, and traditionally Kandyan.', price:'Rs. 180', img:'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=400&q=70&auto=format' },
+];
+
+const DEFAULT_OFFERS = [
+  { id:'o1', name:'Royal Lunch Special', desc:'Full rice & curry platter + dessert + beverage at an unbeatable price.', priceOld:'Rs. 1,200', priceNew:'Rs. 850', validUntil:'Today Only' },
+  { id:'o2', name:'Family Feast Pack', desc:'4 rice & curry platters + 4 hoppers + 4 beverages. Perfect for families.', priceOld:'Rs. 4,800', priceNew:'Rs. 3,200', validUntil:'Weekends Only' },
+];
+
+function initData(){
+  if(!localStorage.getItem(MENU_KEY))   localStorage.setItem(MENU_KEY,   JSON.stringify(DEFAULT_MENU));
+  if(!localStorage.getItem(OFFERS_KEY)) localStorage.setItem(OFFERS_KEY, JSON.stringify(DEFAULT_OFFERS));
+}
+function getMenu()   { try{ return JSON.parse(localStorage.getItem(MENU_KEY))   || []; }catch(e){ return []; } }
+function getOffers() { try{ return JSON.parse(localStorage.getItem(OFFERS_KEY)) || []; }catch(e){ return []; } }
+
+/* ═══════════════════════════════════
+   RENDER OFFERS
+═══════════════════════════════════ */
+function renderOffers(){
+  const grid = document.getElementById('offers-grid');
+  const offers = getOffers();
+  if(!offers.length){
+    grid.innerHTML = '<div class="no-data"><div class="no-data-icon">🎁</div><p>No daily offers available right now.<br>Please check back later.</p></div>';
+    return;
+  }
+  grid.innerHTML = offers.map(o => `
+    <div class="offer-card reveal">
+      <div class="offer-badge">&#9733; Today's Offer</div>
+      <div class="offer-name">${escHtml(o.name)}</div>
+      <div class="offer-desc">${escHtml(o.desc)}</div>
+      <div class="offer-pricing">
+        <div class="offer-price-new">${escHtml(o.priceNew)}</div>
+        ${o.priceOld ? `<div class="offer-price-old">${escHtml(o.priceOld)}</div>` : ''}
+      </div>
+      ${o.validUntil ? `<div class="offer-valid">&#128197; Valid: ${escHtml(o.validUntil)}</div>` : ''}
+    </div>
+  `).join('');
+  // re-observe new elements
+  document.querySelectorAll('#offers-grid .reveal').forEach(el => observer.observe(el));
+}
+
+/* ═══════════════════════════════════
+   RENDER MENU
+═══════════════════════════════════ */
+let activeCategory = 'All';
+
+function renderMenu(cat){
+  const grid = document.getElementById('menu-grid');
+  let items = getMenu();
+  if(cat && cat !== 'All') items = items.filter(i => i.category === cat);
+  if(!items.length){
+    grid.innerHTML = '<div class="no-data" style="grid-column:1/-1"><div class="no-data-icon">🍽️</div><p>No menu items in this category yet.</p></div>';
+    return;
+  }
+  grid.innerHTML = items.map(item => `
+    <div class="menu-item reveal" data-cat="${escHtml(item.category)}">
+      <div class="menu-item-img">
+        ${item.img
+          ? `<img src="${escHtml(item.img)}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'"/>
+             <div class="menu-item-img-placeholder" style="display:none">🍛</div>`
+          : `<div class="menu-item-img-placeholder">🍛</div>`
+        }
+        <div class="menu-item-cat">${escHtml(item.category)}</div>
+      </div>
+      <div class="menu-item-body">
+        <div class="menu-item-name">${escHtml(item.name)}</div>
+        <div class="menu-item-desc">${escHtml(item.desc)}</div>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">${escHtml(item.price)}</div>
+          <button class="menu-item-order" onclick="showToast('Added to your inquiry: ${escJs(item.name)}')">Enquire</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.querySelectorAll('#menu-grid .reveal').forEach(el => observer.observe(el));
+}
+
+function buildCategoryFilter(){
+  const items = getMenu();
+  const cats  = ['All', ...new Set(items.map(i=>i.category))];
+  const filter = document.getElementById('cat-filter');
+  filter.innerHTML = cats.map(c => `
+    <button class="cat-btn${c===activeCategory?' active':''}" data-cat="${escHtml(c)}">${escHtml(c)}</button>
+  `).join('');
+  filter.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', function(){
+      activeCategory = this.dataset.cat;
+      filter.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+      this.classList.add('active');
+      renderMenu(activeCategory);
+    });
+  });
+}
+
+/* ═══════════════════════════════════
+   TOAST
+═══════════════════════════════════ */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show','toast-gold');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.classList.remove('show'); }, 3000);
+}
+
+/* ═══════════════════════════════════
+   INTERSECTION OBSERVER
+═══════════════════════════════════ */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+},{ threshold:0.1, rootMargin:'0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ═══════════════════════════════════
+   NAVBAR SCROLL
+═══════════════════════════════════ */
+(function(){
+  const nav = document.getElementById('navbar');
+  let t=false;
+  window.addEventListener('scroll',function(){
+    if(!t){ requestAnimationFrame(function(){
+      nav.classList.toggle('scrolled', window.scrollY>60); t=false;
+    }); t=true; }
+  },{passive:true});
+})();
+
+/* ═══════════════════════════════════
+   MOBILE NAV
+═══════════════════════════════════ */
+(function(){
+  const btn=document.getElementById('hamburger-btn');
+  const nav=document.getElementById('mobile-nav');
+  const close=document.getElementById('mobile-nav-close');
+  const open=()=>{ nav.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; };
+  const shut=()=>{ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; };
+  btn.addEventListener('click',open);
+  close.addEventListener('click',shut);
+  document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',shut));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&nav.classList.contains('open'))shut(); });
+})();
+
+/* ═══════════════════════════════════
+   NEWSLETTER
+═══════════════════════════════════ */
+document.getElementById('footer-newsletter').addEventListener('submit',function(e){
+  e.preventDefault();
+  const inp=document.getElementById('footer-email');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim())){ inp.style.borderColor='#c0392b'; return; }
+  inp.style.borderColor='';
+  showToast('✓ Subscribed! Thank you for joining our Royal Circle.');
+  inp.value='';
+});
+
+/* ═══════════════════════════════════
+   HERO PARALLAX
+═══════════════════════════════════ */
+(function(){
+  const img = document.querySelector('.hero-bg img');
+  if(!img || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let t=false;
+  window.addEventListener('scroll',function(){
+    if(!t){ requestAnimationFrame(function(){
+      img.style.transform='translateY('+(window.scrollY*0.35)+'px)'; t=false;
+    }); t=true; }
+  },{passive:true});
+})();
+
+/* ═══════════════════════════════════
+   ESCAPE HELPER
+═══════════════════════════════════ */
+function escHtml(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escJs(s){
+  return String(s||'').replace(/'/g,"\\'").replace(/"/g,'\\"');
+}
+
+/* ═══════════════════════════════════
+   INIT
+═══════════════════════════════════ */
+initData();
+buildCategoryFilter();
+renderMenu('All');
+renderOffers();
+
+// Listen for storage changes (admin saves → client updates)
+window.addEventListener('storage', function(e){
+  if(e.key===MENU_KEY){ buildCategoryFilter(); renderMenu(activeCategory); }
+  if(e.key===OFFERS_KEY){ renderOffers(); }
+});
+
+/* ═══════════════════════════════════════════════
+   CHATBOT — RESERVATION ASSISTANT
+═══════════════════════════════════════════════ */
+(function(){
+  const WA_NUMBER = '94757736848';
+  const OWNER_EMAIL = 'cchinthana43@gmail.com';
+
+  const fab     = document.getElementById('chat-fab-btn');
+  const win     = document.getElementById('chat-window');
+  const closeBtn= document.getElementById('chat-close-btn');
+  const msgs    = document.getElementById('chat-messages');
+  const choices = document.getElementById('chat-choices');
+  const input   = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('chat-send-btn');
+
+  let isOpen = false;
+  let step = 0;
+  let reservation = {};
+
+  // ── CHATBOT SCRIPT ──
+  const STEPS = [
+    {
+      bot: '🙏 Ayubowan! Welcome to <strong>CD Restaurant</strong> — your gateway to authentic Kandyan cuisine.<br><br>I am here to help you reserve your <strong>Royal Table</strong>. Shall we begin?',
+      choices: ['Yes, let\'s book! 🍛', 'Tell me more first'],
+      key: null
+    },
+    {
+      bot: '✨ Wonderful! First, may I have your <strong>full name</strong>?',
+      choices: [],
+      key: 'name',
+      placeholder: 'e.g. Chinthana Perera'
+    },
+    {
+      bot: (r) => `Lovely to meet you, <strong>${r.name}</strong>! 🌟<br><br>What <strong>date</strong> would you like to dine with us?`,
+      choices: ['Today', 'Tomorrow', 'This Weekend'],
+      key: 'date',
+      placeholder: 'e.g. 20 June 2026'
+    },
+    {
+      bot: 'Perfect! What <strong>time</strong> works best for you?',
+      choices: ['11:00 AM', '1:00 PM', '7:00 PM', '8:30 PM'],
+      key: 'time',
+      placeholder: 'e.g. 7:00 PM'
+    },
+    {
+      bot: 'How many <strong>guests</strong> will be joining?',
+      choices: ['1–2 Guests', '3–4 Guests', '5–6 Guests', '7+ Guests'],
+      key: 'guests',
+      placeholder: 'e.g. 4'
+    },
+    {
+      bot: 'Any <strong>special requests</strong>? (dietary needs, occasion, seating preference, etc.)',
+      choices: ['No special requests', 'Vegetarian meal', 'Birthday celebration 🎂', 'Window seating'],
+      key: 'special',
+      placeholder: 'Optional — describe any preferences'
+    },
+    {
+      bot: 'Lastly, your <strong>contact number</strong> so we can confirm your reservation?',
+      choices: [],
+      key: 'phone',
+      placeholder: 'e.g. 0757 123 456'
+    }
+  ];
+
+  function openChatbot(){
+    isOpen = true;
+    win.classList.add('open');
+    fab.querySelector('.fab-badge').style.display = 'none';
+    if(step === 0){ startChat(); }
+  }
+  window.openChatbot = openChatbot; // expose globally for reservation link
+
+  function closeChatbot(){
+    isOpen = false;
+    win.classList.remove('open');
+  }
+
+  fab.addEventListener('click', function(){ isOpen ? closeChatbot() : openChatbot(); });
+  closeBtn.addEventListener('click', closeChatbot);
+
+  function startChat(){
+    msgs.innerHTML = '';
+    choices.innerHTML = '';
+    step = 0;
+    reservation = {};
+    input.value = '';
+    input.style.display = 'block';
+    sendBtn.style.display = 'block';
+    runStep();
+  }
+
+  function runStep(){
+    const s = STEPS[step];
+    if(!s) return;
+    const botMsg = typeof s.bot === 'function' ? s.bot(reservation) : s.bot;
+    setTimeout(function(){
+      showTyping(function(){
+        addBotMsg(botMsg);
+        if(s.choices && s.choices.length){
+          showChoices(s.choices);
+        }
+        if(s.placeholder){
+          input.placeholder = s.placeholder;
+        }
+        input.focus();
+      });
+    }, step === 0 ? 300 : 400);
+  }
+
+  function showTyping(cb){
+    const div = document.createElement('div');
+    div.className = 'msg msg-bot';
+    div.innerHTML = '<div class="msg-avatar">🍛</div><div class="chat-typing"><span></span><span></span><span></span></div>';
+    msgs.appendChild(div);
+    scrollBottom();
+    setTimeout(function(){ msgs.removeChild(div); cb(); }, 900);
+  }
+
+  function addBotMsg(html){
+    const div = document.createElement('div');
+    div.className = 'msg msg-bot';
+    div.innerHTML = '<div class="msg-avatar">🍛</div><div class="msg-bubble">' + html + '</div>';
+    msgs.appendChild(div);
+    scrollBottom();
+  }
+
+  function addUserMsg(text){
+    choices.innerHTML = '';
+    const div = document.createElement('div');
+    div.className = 'msg msg-user';
+    div.innerHTML = '<div class="msg-bubble">' + escHtml(text) + '</div><div class="msg-avatar" style="background:var(--crimson-dark)">👤</div>';
+    msgs.appendChild(div);
+    scrollBottom();
+  }
+
+  function showChoices(list){
+    choices.innerHTML = list.map(function(c){
+      return '<button class="chat-choice">' + escHtml(c) + '</button>';
+    }).join('');
+    choices.querySelectorAll('.chat-choice').forEach(function(btn){
+      btn.addEventListener('click', function(){ handleAnswer(this.textContent); });
+    });
+  }
+
+  function handleAnswer(val){
+    if(!val.trim()) return;
+    const s = STEPS[step];
+    addUserMsg(val);
+    if(s && s.key){
+      reservation[s.key] = val.trim();
+    }
+    choices.innerHTML = '';
+    input.value = '';
+    // Handle "Tell me more first"
+    if(step === 0 && val.toLowerCase().includes('tell me more')){
+      setTimeout(function(){
+        showTyping(function(){
+          addBotMsg('🍛 CD Restaurant offers authentic <strong>Kandyan royal cuisine</strong> in a stunning heritage atmosphere. We serve traditional rice &amp; curry, hoppers, kottu, lamprais, and much more.<br><br>Our kitchen opens daily from <strong>11am – 10pm</strong>. Table reservations are highly recommended!<br><br>Ready to book your table now?');
+          showChoices(['Yes, let\'s book! 🍛']);
+        });
+      }, 300);
+      return;
+    }
+    step++;
+    if(step < STEPS.length){
+      runStep();
+    } else {
+      showSummary();
+    }
+  }
+
+  function showSummary(){
+    input.style.display = 'none';
+    sendBtn.style.display = 'none';
+    choices.innerHTML = '';
+    const r = reservation;
+    const summary = `📋 <strong>Reservation Summary</strong><br><br>
+🙋 <strong>Name:</strong> ${escHtml(r.name||'—')}<br>
+📅 <strong>Date:</strong> ${escHtml(r.date||'—')}<br>
+🕐 <strong>Time:</strong> ${escHtml(r.time||'—')}<br>
+👥 <strong>Guests:</strong> ${escHtml(r.guests||'—')}<br>
+📝 <strong>Special:</strong> ${escHtml(r.special||'None')}<br>
+📞 <strong>Contact:</strong> ${escHtml(r.phone||'—')}`;
+    showTyping(function(){
+      addBotMsg(summary);
+      setTimeout(function(){
+        showTyping(function(){
+          const waMsg = encodeURIComponent(
+            '🍛 *CD Restaurant Reservation Request*\n\n' +
+            '👤 Name: ' + (r.name||'—') + '\n' +
+            '📅 Date: ' + (r.date||'—') + '\n' +
+            '🕐 Time: ' + (r.time||'—') + '\n' +
+            '👥 Guests: ' + (r.guests||'—') + '\n' +
+            '📝 Special: ' + (r.special||'None') + '\n' +
+            '📞 My Contact: ' + (r.phone||'—') + '\n\n' +
+            'Please confirm my reservation. Thank you! 🙏'
+          );
+          const waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + waMsg;
+          const div = document.createElement('div');
+          div.className = 'msg msg-bot';
+          div.innerHTML = `
+            <div class="msg-avatar">🍛</div>
+            <div class="msg-bubble">
+              ✅ Your reservation details are ready!<br><br>
+              Click below to send them via <strong>WhatsApp</strong> for instant confirmation from our team.<br><br>
+              <a href="${waUrl}" target="_blank" rel="noopener" class="chat-wa-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Send via WhatsApp
+              </a>
+              <br>
+              <button class="chat-restart-btn" onclick="chatRestart()">&#8635; Start Over</button>
+            </div>
+          `;
+          msgs.appendChild(div);
+          scrollBottom();
+        });
+      }, 600);
+    });
+  }
+
+  window.chatRestart = startChat;
+
+  // Send on button / Enter
+  sendBtn.addEventListener('click', function(){
+    const v = input.value.trim();
+    if(v) handleAnswer(v);
+  });
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      const v = input.value.trim();
+      if(v) handleAnswer(v);
+    }
+  });
+
+  function scrollBottom(){
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+})();
+</script>
+</body>
+</html>
